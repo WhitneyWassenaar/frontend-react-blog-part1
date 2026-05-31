@@ -1,13 +1,23 @@
+import "./Navigation.css";
+
 import {NavLink} from 'react-router-dom';
+import logo from "/src/assets/logo-medium.png";
 
 function Navigation() {
+
     return (
-        <nav>
-            <h3>Title</h3>
+        <nav className="navigation-bar">
+            <img src={logo} alt="Website logo"/>
             <ul>
-                <li><NavLink to="/" className="default-link">Home</NavLink></li>
-                <li><NavLink to="/overview" className="default-link">All posts</NavLink> </li>
-                <li><NavLink to="/blogpost" className="default-link">New post</NavLink> </li>
+                <li>
+                    <NavLink to="/" className={({isActive})=> isActive=== true ? 'active-link' : 'default-link'}>Home</NavLink>
+                </li>
+                <li>
+                    <NavLink to="/overview" className={({isActive})=> isActive=== true ? 'active-link' : 'default-link'}>Alle posts</NavLink>
+                </li>
+                <li>
+                    <NavLink to="/new-blogpost" className={({isActive})=> isActive=== true ? 'active-link' : 'default-link'}>Nieuwe post maken</NavLink>
+                </li>
             </ul>
         </nav>
     )
