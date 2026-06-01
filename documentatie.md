@@ -167,3 +167,76 @@ Dus zo werkt het wel:
     document.title =  blog ? blog.title : "Blogpost detail";
 }, []);
 ```
+---
+### Opdracht 3: Formulier & Doorlinken
+#### 3.1 Formulier bouwen
+Bouw formulier met de  volgende velden:
+- Titel
+- Subtitel
+- Auteur
+- Bericht
+
+Eisen:
+- Alle velden moeten verplicht ingevuld worden
+- Bericht moet minimaal 300 en maximaal 2000 karakters lang zijn
+- Wordt er niet voldaan aan de voorwaarden dan kan het formulier niet verzonden worden
+
+Optioneel  
+Formulier bouwen kan op 2 manieren, kies er 1:
+- Controlled components(standaard)
+- React Hook Form
+
+Wat ga ik doen?
+1. Ik ga eerst een Input en Textarea component maken.
+2. Daarna schrijf ik het formulier in `BlogpostPage.jsx` en maak de inputs met bijbehorende labels aan.
+3. Nu is het tijd om elke input te koppelen aan een state, dan worden het controlled components.
+   1. Ik schrijf eerst alle states op:
+   ```javascript
+   const title,setTitle = useState("");
+   const subTitle,setSubTitle = useState("");
+   const author,setAuthor = useState("");
+   const messeage,setMessage = useState("");
+   ```
+   2. Daarna koppel ik de inputs met de states d.m.v. `onChange`
+   3. Nog handleSubmit toevoegen
+
+#### 3.2 Data verzamelen
+Wanneer je op verzenden klikt, wordt het volgende gelogd:
+```javascript
+  {
+  "title": "Wat gebruiker heeft ingevuld",
+  "subtitle": "Wat gebruiker heeft ingevuld",
+  "content": "Wat gebruiker heeft ingevuld, in dit geval minder dan 100 woorden",
+  "author": "Voornaam achternaam",
+  "created": "2023-09-21T09:30:00Z",
+  "readTime": 1,
+  "comments": 0,
+  "shares": 0
+}
+```
+Eisen:
+- Je moet dit zelf toevoegen:
+  - comments
+  - created
+  - readTime
+  - shares
+- Je maakt een helper-functie voor het berekenen van leestijd
+
+Wat ga ik doen?
+1. Ik maak een helper-functie voor `"readTime`
+2. In de `handleSubmit()` onder `e.preventDefault()`, maak ik een nieuw object aan die alle invoer opslaat wanneer de gebruiker op verzendknop klikt.
+3. Ik heb ook de ISO timestamp erin verwerkt
+4. Daarna een console.log(newBlogPost) om de invoer te bekijken in de console.
+
+#### 3.3 Doorlinken
+Als de gebruiker het formulier heeft ingevuld en daarna is gelogd moet de gebruiker doorgestuurd worden naar de overzichtspagina
+
+Eisen:
+- Na het verzenden van het formulier moet er eerst gelogd worden en daarna wordt de gebruiker doorgestuurd naar de overzichtspagina.
+
+Wat ga ik doen?
+1. Ik importeer `import {useNavigate} from "react-router-dom";`
+2. Variabele navigate toekennen aan useNavigate(). Deze moet niet in de `handleSubmit()` maar in de `BlogpostPage()`.
+3. Onderaan in de `handleSubmit()` plaats ik `navigate("/overview")` die er voor zorgt dat de gebruiker wordt doorgestuurd naar de overzichtspagina.
+4. Ik later nog een setTimeout functie gebruikt zodat de gebruiker eerst een succes message krijgt voordat hij wordt doorgestuurd naar de overzichtspagina.
+
