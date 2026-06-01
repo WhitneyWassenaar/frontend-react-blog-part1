@@ -38,7 +38,6 @@ function BlogpostPage() {
         setTimeout(() => {
             navigate("/overview");
         }, 2000);
-
     }
 
     return (
