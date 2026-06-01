@@ -17,7 +17,7 @@ function OverviewPage() {
                {blogs.map(blog=>
                    <li key={blog.id}>
                        <div>
-                           <Link to={`/new-blogpost/${blog.id}`}>
+                           <Link to={`/overview/${blog.id}`}>
                                <p>{blog.title} ({blog.author})</p>
                            </Link>
                            <p>{blog.comments} reacties - {blog.shares} gedeeld</p>

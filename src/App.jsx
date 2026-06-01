@@ -18,7 +18,7 @@ function App() {
                 <Route path="/new-blogpost" element={<BlogpostPage />}/>
                 <Route path="*" element={<ErrorPage />}/>
 
-                <Route path="/new-blogpost/:newpost" element={<BlogpostDetail/>} />
+                <Route path="/overview/:newpost" element={<BlogpostDetail/>} />
             </Routes>
         </>
     )

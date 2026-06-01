@@ -104,3 +104,66 @@ Eisen:
          </Link>
     ```
 14. Wat mij ook opviel was dat als ik werd doorgelinkt, bleef de menu knop "Nieuwe post maken" actief. Maar dat is iets wat ik niet wil dus gebruik ik `end` in de `Navlink` van de pagina om alleen om active alleen weer te geven als specifiek alleen dit url in de adresbalk staat . [Lees meer over de `end`](https://reactrouter.com/api/components/NavLink#end).
+
+#### 2.2 Blogpost detail pagina
+Blogpost detail pagina voorzien van content.
+
+> De Smaken van Italië (5 minuten)
+Een culinaire reis door Bella Italia
+Geschreven door Anna de kok op 21 september 2023 
+
+> Italië, het land van heerlijke pasta, pizza en gelato, is een culinair paradijs dat elke fijnproever moet ervaren. In deze blog nemen we je mee op een smakelijke reis door Bella Italia. Ontdek de geheimen achter de perfecte risotto, leer hoe je zelfgemaakte pasta maakt en proef de verrukkelijke regionale gerechten van Noord tot Zuid. Bereid je voor om je smaakpapillen te verwennen in de keuken van de laarsvormige natie.
+
+>12 reacties - 8 keer gedeeld
+
+>Terug naar de overzichtspagina
+
+Eisen:
+- Data moet opgehaald worden vanuit `data.JSON`
+- Maak gebruik van een helper functie voor het formatteren van de datum naar leesbare tekst.
+
+**Wat ga ik doen?**
+1. Importeer `data.JSON` in `BlogpostDetail.jsx`
+2. Ik heb eerst het voorbeeld tekst in de blog detailpagina geplakt en vervang stap voor stap alle ophaalbare data met de juiste stuk code.
+3. Nu is het de bedoeling dat de juiste blog wordt weergegeven, dus gebruik ik de `find()` methode om een object uit de `data.JSON` op te halen die matcht met de param: `newpost`, zodat als ik handmatig de url zou invoeren met de juiste waarde voor `newpost`, dat daarmee ook de juiste data van de betreffende blog wordt opgehaald.
+4. Ik heb de route naar de blog aangepast, het is logischer om vanuit overview, over te gaan op een blog i.p.v. wanneer er op een blog wordt geklikt dat je dan de route `/new-blogpost/1` hebt. Dat is nu `/overview/1`
+5. Nu ga ik de helper functie schrijven voor het formatteren van de datum. Ik maak een directory aan genaamd `helpers`.
+6. Ik maak eerst het object `dutchFormat` aan om de nederlandse format op te stellen, want date wordt oorspronkelijk vanuit engelse format weergegeven.
+7. Daarna, omdat de key `"created"` (datum + tijd) in het object van `data/JSON` een string is, moet dat eerst omgezet worden naar een Date object.
+    ```javascript
+    const parsedDate = new Date(date)
+    ```
+8. Daarna moet het weer omgezet worden naar een string zodat dit als tekst wordt weergegeven op de webpagina, dat gebeurt met `toLocaleDateString()`.
+9. Ik ging nog even de url testen, en zag dat de pagina wit bleef als ik een niet bestaande `:newpost` invoerde. Dus bijvoorbeeld 00000.
+10. Daarvoor heb ik een functie geschreven die de foutmelding afvangt:
+```javascript
+if (!blog) {
+    return (
+        <div className="page-container">
+            <p>Blog niet gevonden</p>
+        </div>
+    )
+}
+```
+11. Ik wilde ook nog de pagina titel aanpassen door in de useEffect Hook de waarde aan te passen van:
+```javascript
+ useEffect(() => {
+    document.title = "Blogpost detail";
+}, []);
+```
+
+naar
+```javascript
+ useEffect(() => {
+    document.title = {blog.title};
+}, []);
+```
+
+Maar dat werkte niet, omdat dit JavaScript code is en geen JSX. In JavaScript wordt `{blog.title}` gezien als een object literal en dat is niet geldig voor `document.title`.
+
+Dus zo werkt het wel:
+```javascript
+ useEffect(() => {
+    document.title =  blog ? blog.title : "Blogpost detail";
+}, []);
+```
