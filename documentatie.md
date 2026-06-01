@@ -38,3 +38,24 @@ Eisen:
 5. `NavLink` wordt in de browser omgezet naar `<a>`, je kan dus in css de `<a>` aanspreken maar omdat ik de `NavLink` al had voorzien van een `className`, wordt de link op deze manier aangesproken in css.
 6. Ik heb 'Nieuwe post' veranderd naar 'Nieuwe post maken', zoals op het voorbeeld
 7. Actieve link zichtbaar maken, daarvoor heb ik eerst even de video van Nova bekeken op EdHub, React, 7.2 Routing structuur implementeren, timestamp: 16:00
+
+
+#### 1.3 Dynamic routing
+Maak een nieuwe pagina-component voor de blogpost detailpagina
+
+Eisen:
+- Deze pagina is alleen te bereiken via een dynamische url
+- De dynamische parameter moet worden uitgelezen door de pagina en moet als titel worden weergegeven op de pagina.
+- De blog detailpagina is geen onderdeel van de menu-balk
+
+**Wat ga ik doen?**
+1. Ik maak een nieuw pagina-component aan genaamd `blogpostDetail` met bijbehorende `.jsx` en `.css` files.
+2. In `App.jsx` voeg ik een `<Route>` component toe met een dynamische parameter `newpost`.  De component die aan die route is gekoppeld, wordt gerenderd.
+    ```javascript
+    <Route path="/new-blogpost/:newpost" element={<BlogpostDetail/>} />
+    ```
+3. In de `BlogpostDetail.jsx`  maak ik gebruik van de `useParams` Hook. Daarmee kan ik de waarde van de dynamische parameter `newpost` uit de url ophalen. [Lees meer over useParams Hook](https://www.geeksforgeeks.org/reactjs/reactjs-useparams-hook/).
+4. Dus gebruik ik de import `import {useParams} from "react-router-dom";` in `BlogpostDetail.jsx`
+5. Daarna schrijf ik boven de return-statement ` const {newpost} = useParams();` om dynamische waarde uit de url op te halen.
+6. [Korte uitleg gebruik van useParams](https://www.youtube.com/watch?v=t7VmF4WsLCo) 
+7. **Technisch mag alles, een route is niet gebonden aan pagina's, maar het is wel logischer om de route zo in te delen dat de gebruiker begrijpt in welke laag hij zich op de website bevindt.** Bijvoorbeeld: je hebt een website over verschillende dieren en je wilt een specifiek dier bekijken. Technisch gezien is dit mogelijk: `/contact/:naamDier`, maar logischer zou zijn `/categorieën/zeedieren/:naamDier`

@@ -1,3 +1,4 @@
+import "/src/App.css"
 import {useEffect} from "react";
 
 function BlogpostPage() {
@@ -11,4 +12,5 @@ function BlogpostPage() {
         </div>
     )
 }
+
 export default BlogpostPage;
