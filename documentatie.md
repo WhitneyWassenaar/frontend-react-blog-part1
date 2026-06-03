@@ -1,7 +1,7 @@
 # Blog documentatie
 ## Over deze documentatie
 Ik houd hier bij wat ik precies heb gedaan per opdracht.
-
+# Deel 1
 ### Opdracht 1: Routing
 #### 1.1 Pagina's
 Maak 4 pagina componenten aan met een passende routing structuur:
@@ -239,4 +239,23 @@ Wat ga ik doen?
 2. Variabele navigate toekennen aan useNavigate(). Deze moet niet in de `handleSubmit()` maar in de `BlogpostPage()`.
 3. Onderaan in de `handleSubmit()` plaats ik `navigate("/overview")` die er voor zorgt dat de gebruiker wordt doorgestuurd naar de overzichtspagina.
 4. Ik later nog een setTimeout functie gebruikt zodat de gebruiker eerst een succes message krijgt voordat hij wordt doorgestuurd naar de overzichtspagina.
+
+---
+# Deel 2
+### Opdracht 1: Oefen-requests
+#### 1.1 Blogposts ophalen
+Maak een tijdelijke button en koppel asynchrone functie. Maak een request naar de backend om alle posts op te halen en log in console.
+
+Eisen:
+- Button
+- asynchrone functie
+- request naar de backend en alle data ophalen
+
+Wat ga ik doen?
+1. Ik maak een `Button` component aan
+2. Op de homepage schrijf ik een asynchrone functie die een get request ophaalt.
+3. De button wordt gekoppeld aan de asynchrone functie.
+4. `https://novi-backend-api-wgsgz.ondigitalocean.app` is de base url
+5. GET `/api/blogposts` is een operation die alle blogposts ophaalt
+6. In de GET request hoort ook een `headers` met jouw unieke `novi-education-project-id`
 

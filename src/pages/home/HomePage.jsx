@@ -1,16 +1,39 @@
 import "/src/App.css"
 import logo from "/src/assets/logo-black.png"
 import {useEffect} from "react";
+import axios from "axios";
+import Button from "../../components/Button/Button.jsx";
+
 
 function HomePage() {
     useEffect(() => {
         document.title = "Home";
     }, []);
 
+    async function fetchBlogData() {
+        try {
+            const response = await axios.get("https://novi-backend-api-wgsgz.ondigitalocean.app/api/blogposts",
+                {
+                    headers: {
+                        'novi-education-project-id': '49b4160f-db3c-48c0-a2c4-a7f38bc5b791'
+                    }
+                });
+            console.log("API response", response.data)
+            return response.data;
+        } catch (error) {
+            console.error("Er is iets mis gegaan", error);
+        }
+    }
+
+
     return (
         <div className="page-container">
             <img src={logo} alt="Company logo"/>
             <h1>Begin hier met het maken van jouw blog-applicatie!</h1>
+<Button
+type={"button"}
+onClick={fetchBlogData}
+text={"Haal data van backend op"}/>
         </div>
     )
 }
