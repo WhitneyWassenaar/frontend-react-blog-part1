@@ -273,3 +273,28 @@ Wat ga ik doen?
 4. Bij `onClick` had ik `{fetchBlogById(6)}` gedaan, maar blijkbaar is dat fout omdat de functie meteen wordt gerenderd terwijl het pas gerendered moet worden als er op wordt geklikt.
 5. Dus moet ik een callback  / arrow-function gebruiken, wanneer de functie zoals de bij de eerste button wordt aangeroepen, kan React de functie zelf later uitvoeren bij een klik, maar als je een waarde meegeeft dat wil React de functie meteen uitvoeren.
 
+#### 1.3 Nieuwe post toevoegen
+Maak nog een button en zorg at een nieuwe blogpost wordt toegevoegd aan de database, wanneer de gebruiker hier op  klikt. Met hardcoded data:
+```javascript
+{
+  "title": "Wat gebruiker heeft ingevuld",
+  "subtitle": "Wat gebruiker heeft ingevuld",
+  "content": "Wat gebruiker heeft ingevuld, in dit geval minder dan 100 woorden",
+  "author": "Voornaam achternaam",
+  "created": "2023-09-21T09:30:00Z",
+  "readTime": 1,
+  "comments": 0,
+  "shares": 0
+}
+```
+
+Eisen:
+- button
+- asynchrone functie voor toevoegen van een post
+
+Wat ga ik doen?
+1. Ik maak een nieuw button aan
+2. Ik maak een nieuwe asynchrone functie aan met een post request
+3. Ik definieer het object: `newPost` in de asynchrone functie
+4. In een post request bestaan er standaard parameters: `axios.post(url,data,config)`
+5. url = base url, data = wat wordt verstuurd gaat worden, config = headers of tokens

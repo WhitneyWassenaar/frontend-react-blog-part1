@@ -39,6 +39,33 @@ function HomePage() {
         }
     }
 
+    async function createNewPost() {
+        try {
+            const newPost = {
+                "title": "Wat gebruiker heeft ingevuld",
+                "subtitle": "Wat gebruiker heeft ingevuld",
+                "content": "Wat gebruiker heeft ingevuld, in dit geval minder dan 100 woorden",
+                "author": "Voornaam achternaam",
+                "created": "2023-09-21T09:30:00Z",
+                "readTime": 1,
+                "comments": 0,
+                "shares": 0
+            }
+
+            const response = await axios.post(`https://novi-backend-api-wgsgz.ondigitalocean.app/api/blogposts`,
+                newPost,
+                {
+                    headers: {
+                        'novi-education-project-id': '49b4160f-db3c-48c0-a2c4-a7f38bc5b791'
+                    }
+                });
+            console.log("Post created", response.data);
+            return response.data;
+        } catch (error) {
+            console.error("Er is iets mis gegaan", error);
+        }
+    }
+
     return (
         <div className="page-container">
             <img src={logo} alt="Company logo"/>
@@ -53,6 +80,12 @@ function HomePage() {
                 type={"button"}
                 onClick={()=> fetchBlogByID(6)}
                 text={"Haal data van post 6 op"}
+            />
+
+            <Button
+                type={"button"}
+                onClick={createNewPost}
+                text={"Maak een nieuwe post"}
             />
         </div>
     )
