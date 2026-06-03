@@ -259,3 +259,17 @@ Wat ga ik doen?
 5. GET `/api/blogposts` is een operation die alle blogposts ophaalt
 6. In de GET request hoort ook een `headers` met jouw unieke `novi-education-project-id`
 
+#### 1.2 Post 6 ophalen
+Maak nog een button en gebruik deze om de informatie over de post met `id` 6 op te halen uit de backend, log in console.
+
+Eisen:
+- Button
+- Button moet post 6 ophalen
+
+Wat ga ik doen?
+1. Ik voeg een nieuwe button toe
+2. Ik schrijf een nieuwe asynchrone functie voor het ophalen van data van een blog gebaseerd op `id`
+3. Er wordt in de console  gelogd door ` console.log("Post 6:", response.data);` in de asynchrone functie toe te voegen
+4. Bij `onClick` had ik `{fetchBlogById(6)}` gedaan, maar blijkbaar is dat fout omdat de functie meteen wordt gerenderd terwijl het pas gerendered moet worden als er op wordt geklikt.
+5. Dus moet ik een callback  / arrow-function gebruiken, wanneer de functie zoals de bij de eerste button wordt aangeroepen, kan React de functie zelf later uitvoeren bij een klik, maar als je een waarde meegeeft dat wil React de functie meteen uitvoeren.
+
