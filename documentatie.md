@@ -298,3 +298,20 @@ Wat ga ik doen?
 3. Ik definieer het object: `newPost` in de asynchrone functie
 4. In een post request bestaan er standaard parameters: `axios.post(url,data,config)`
 5. url = base url, data = wat wordt verstuurd gaat worden, config = headers of tokens
+
+#### 1.4 Dubbelcheck
+Check of de toegevoegde post nu ook toegevoegd is in de data van alle posts
+
+#### 1.5 Post verwijderen
+Maak een button en gebruik `id` van de laatste blogpost uit de list om deze uit de backend te verwijderen.
+
+Eisen:
+- button
+- asynchrone functie die gebruikmaakt van delete
+- succes en een foutmelding
+
+Wat ga ik doen?
+1. Ik maak een nieuwe button aan voor het verwijderen van een post
+2. Ik maak een asynchrone functie met een delete request
+3. Ik maak gebruik van een callback / arrow function bij onClick omdat er een waarde wordt meegegeven in de functie
+4. Ik test of bij het klikken van de delete button, daadwerkelijk posts worden verwijderd, ik heb verschillende getallen geprobeerd en ook getallen die niet in de array bestaan, ik krijg dan een foutmelding in de console in het rood, met de error message die ik in de catch had geschreven.
