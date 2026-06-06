@@ -315,3 +315,18 @@ Wat ga ik doen?
 2. Ik maak een asynchrone functie met een delete request
 3. Ik maak gebruik van een callback / arrow function bij onClick omdat er een waarde wordt meegegeven in de functie
 4. Ik test of bij het klikken van de delete button, daadwerkelijk posts worden verwijderd, ik heb verschillende getallen geprobeerd en ook getallen die niet in de array bestaan, ik krijg dan een foutmelding in de console in het rood, met de error message die ik in de catch had geschreven.
+
+#### 1.6 Post wijzigen
+Maak een button en gebruik `id` van de eerste blogpost uit de lijst om de subtitle te wijzigen.
+
+Eisen:
+- button
+- Asynchrone functie
+-  alle informatie meesturen ook als de velden niet worden aangepast
+- succes en foutmelding
+- controle uitvoeren, posts ophalen
+
+Wat ga ik doen?
+1. Button maken
+2. Asynchrone functie met  put request voor het updaten van blogposts
+3. Ik heb gebruikgemaakt van een spread operator. Dat is `...` voor de naam van een object, bijvoorbeeld ```...post```. De operator kopieërt alle data van het object, als je dan een key van dat object een nieuwe waarde geeft, schrijft de functie dat over en bevat de key van het bijbehorende object de nieuwe waarde.

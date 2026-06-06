@@ -82,6 +82,28 @@ function HomePage() {
         }
     }
 
+    async function updatePostById(id) {
+        const post = await fetchBlogByID(id);
+        const updatedPost = {
+            ...post,
+            subtitle:"Nieuwe subtitle"
+        }
+        try {
+
+            const response = await axios.put(`https://novi-backend-api-wgsgz.ondigitalocean.app/api/blogposts/${id}`,
+                updatedPost,
+                {
+                    headers: {
+                        'novi-education-project-id': '49b4160f-db3c-48c0-a2c4-a7f38bc5b791'
+                    }
+                });
+            console.log("Post successfully updated", response.data);
+            return response.data;
+        } catch (error) {
+            console.error("Er is iets mis gegaan met het updaten van de post", error);
+        }
+    }
+
     return (
         <div className="page-container">
             <img src={logo} alt="Company logo"/>
@@ -108,6 +130,12 @@ function HomePage() {
                 type={"button"}
                 onClick={() =>deletePostById(33)}
                 text={"Verwijder post"}
+            />
+
+            <Button
+                type={"button"}
+                onClick={() =>updatePostById(6)}
+                text={"Update post"}
             />
         </div>
     )
