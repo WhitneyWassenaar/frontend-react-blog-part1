@@ -4,7 +4,7 @@ Ik houd hier bij wat ik precies heb gedaan per opdracht.
 # Deel 1
 ### Opdracht 1: Routing
 #### 1.1 Pagina's
-Maak 4 pagina componenten aan met een passende routing structuur:
+**Maak 4 pagina componenten aan met een passende routing** structuur:
 - Home pagina
 - Post pagina (om een nieuwe blog te starten)
 - Overzichtspagina (om blogs te bekijken)
@@ -26,7 +26,7 @@ Maak een navigatie menu met links naar:
 - 'Alle posts'
 - 'Nieuwe post'
 
-Eisen:
+**Eisen:**
 - Menu-balk moet altijd bovenaan bij iedere pagina staan
 - De link van de actieve pagina moet zichtbaar zijn als 'actief'.
 
@@ -43,7 +43,7 @@ Eisen:
 #### 1.3 Dynamic routing
 Maak een nieuwe pagina-component voor de blogpost detailpagina
 
-Eisen:
+**Eisen:**
 - Deze pagina is alleen te bereiken via een dynamische url
 - De dynamische parameter moet worden uitgelezen door de pagina en moet als titel worden weergegeven op de pagina.
 - De blog detailpagina is geen onderdeel van de menu-balk
@@ -70,7 +70,7 @@ _De Smaken van Italië (Anna de Kok)
 
 De data haal je op van een JSON-bestand. Die moet je dus eerst nog importeren.
 
-Eisen:
+**Eisen:**
 - De overzichtspagina geeft het totale aantal blogs weer
 - De overzichtspagina geeft een lijst van alle blogs weer
 - De titels zijn 'links' die de gebruiker doorlinkt naar de detailpagina van deze post.
@@ -118,7 +118,7 @@ Geschreven door Anna de kok op 21 september 2023
 
 >Terug naar de overzichtspagina
 
-Eisen:
+**Eisen:**
 - Data moet opgehaald worden vanuit `data.JSON`
 - Maak gebruik van een helper functie voor het formatteren van de datum naar leesbare tekst.
 
@@ -161,7 +161,7 @@ naar
 
 Maar dat werkte niet, omdat dit JavaScript code is en geen JSX. In JavaScript wordt `{blog.title}` gezien als een object literal en dat is niet geldig voor `document.title`.
 
-Dus zo werkt het wel:
+**Dus zo werkt het wel:**
 ```javascript
  useEffect(() => {
     document.title =  blog ? blog.title : "Blogpost detail";
@@ -170,23 +170,23 @@ Dus zo werkt het wel:
 ---
 ### Opdracht 3: Formulier & Doorlinken
 #### 3.1 Formulier bouwen
-Bouw formulier met de  volgende velden:
+**Bouw formulier met de  volgende velden:**
 - Titel
 - Subtitel
 - Auteur
 - Bericht
 
-Eisen:
+**Eisen:**
 - Alle velden moeten verplicht ingevuld worden
 - Bericht moet minimaal 300 en maximaal 2000 karakters lang zijn
 - Wordt er niet voldaan aan de voorwaarden dan kan het formulier niet verzonden worden
 
-Optioneel  
+**Optioneel**  
 Formulier bouwen kan op 2 manieren, kies er 1:
 - Controlled components(standaard)
 - React Hook Form
 
-Wat ga ik doen?
+**Wat ga ik doen?**
 1. Ik ga eerst een Input en Textarea component maken.
 2. Daarna schrijf ik het formulier in `BlogpostPage.jsx` en maak de inputs met bijbehorende labels aan.
 3. Nu is het tijd om elke input te koppelen aan een state, dan worden het controlled components.
@@ -214,7 +214,7 @@ Wanneer je op verzenden klikt, wordt het volgende gelogd:
   "shares": 0
 }
 ```
-Eisen:
+**Eisen:**
 - Je moet dit zelf toevoegen:
   - comments
   - created
@@ -222,7 +222,7 @@ Eisen:
   - shares
 - Je maakt een helper-functie voor het berekenen van leestijd
 
-Wat ga ik doen?
+**Wat ga ik doen?**
 1. Ik maak een helper-functie voor `"readTime`
 2. In de `handleSubmit()` onder `e.preventDefault()`, maak ik een nieuw object aan die alle invoer opslaat wanneer de gebruiker op verzendknop klikt.
 3. Ik heb ook de ISO timestamp erin verwerkt
@@ -231,10 +231,10 @@ Wat ga ik doen?
 #### 3.3 Doorlinken
 Als de gebruiker het formulier heeft ingevuld en daarna is gelogd moet de gebruiker doorgestuurd worden naar de overzichtspagina
 
-Eisen:
+**Eisen:**
 - Na het verzenden van het formulier moet er eerst gelogd worden en daarna wordt de gebruiker doorgestuurd naar de overzichtspagina.
 
-Wat ga ik doen?
+**Wat ga ik doen?**
 1. Ik importeer `import {useNavigate} from "react-router-dom";`
 2. Variabele navigate toekennen aan useNavigate(). Deze moet niet in de `handleSubmit()` maar in de `BlogpostPage()`.
 3. Onderaan in de `handleSubmit()` plaats ik `navigate("/overview")` die er voor zorgt dat de gebruiker wordt doorgestuurd naar de overzichtspagina.
@@ -246,12 +246,12 @@ Wat ga ik doen?
 #### 1.1 Blogposts ophalen
 Maak een tijdelijke button en koppel asynchrone functie. Maak een request naar de backend om alle posts op te halen en log in console.
 
-Eisen:
+**Eisen:**
 - Button
 - asynchrone functie
 - request naar de backend en alle data ophalen
 
-Wat ga ik doen?
+**Wat ga ik doen?**
 1. Ik maak een `Button` component aan
 2. Op de homepage schrijf ik een asynchrone functie die een get request ophaalt.
 3. De button wordt gekoppeld aan de asynchrone functie.
@@ -262,11 +262,11 @@ Wat ga ik doen?
 #### 1.2 Post 6 ophalen
 Maak nog een button en gebruik deze om de informatie over de post met `id` 6 op te halen uit de backend, log in console.
 
-Eisen:
+**Eisen:**
 - Button
 - Button moet post 6 ophalen
 
-Wat ga ik doen?
+**Wat ga ik doen?**
 1. Ik voeg een nieuwe button toe
 2. Ik schrijf een nieuwe asynchrone functie voor het ophalen van data van een blog gebaseerd op `id`
 3. Er wordt in de console  gelogd door ` console.log("Post 6:", response.data);` in de asynchrone functie toe te voegen
@@ -288,11 +288,11 @@ Maak nog een button en zorg at een nieuwe blogpost wordt toegevoegd aan de datab
 }
 ```
 
-Eisen:
+**Eisen:**
 - button
 - asynchrone functie voor toevoegen van een post
 
-Wat ga ik doen?
+**Wat ga ik doen?**
 1. Ik maak een nieuw button aan
 2. Ik maak een nieuwe asynchrone functie aan met een post request
 3. Ik definieer het object: `newPost` in de asynchrone functie
@@ -305,12 +305,12 @@ Check of de toegevoegde post nu ook toegevoegd is in de data van alle posts
 #### 1.5 Post verwijderen
 Maak een button en gebruik `id` van de laatste blogpost uit de list om deze uit de backend te verwijderen.
 
-Eisen:
+**Eisen:**
 - button
 - asynchrone functie die gebruikmaakt van delete
 - succes en een foutmelding
 
-Wat ga ik doen?
+**Wat ga ik doen?**
 1. Ik maak een nieuwe button aan voor het verwijderen van een post
 2. Ik maak een asynchrone functie met een delete request
 3. Ik maak gebruik van een callback / arrow function bij onClick omdat er een waarde wordt meegegeven in de functie
@@ -319,14 +319,52 @@ Wat ga ik doen?
 #### 1.6 Post wijzigen
 Maak een button en gebruik `id` van de eerste blogpost uit de lijst om de subtitle te wijzigen.
 
-Eisen:
+**Eisen:**
 - button
 - Asynchrone functie
 -  alle informatie meesturen ook als de velden niet worden aangepast
 - succes en foutmelding
 - controle uitvoeren, posts ophalen
 
-Wat ga ik doen?
+**Wat ga ik doen?**
 1. Button maken
 2. Asynchrone functie met  put request voor het updaten van blogposts
 3. Ik heb gebruikgemaakt van een spread operator. Dat is `...` voor de naam van een object, bijvoorbeeld ```...post```. De operator kopieërt alle data van het object, als je dan een key van dat object een nieuwe waarde geeft, schrijft de functie dat over en bevat de key van het bijbehorende object de nieuwe waarde.
+
+---
+# Opdracht 2 Alle posts ophalen en weergeven
+#### 2.1 Zorg ervoor dat alle posts worden opgehaald wanneer de overzichtspagina geladen wordt. Deze log je eerst in de console.
+
+**Wat ga ik doen?**
+1. In `OverviewPage.jsx` schrijf ik een `useEffect()` hook, met een lege dependency.
+```javascript
+useEffect(() => {
+    document.title = "Overview";
+    console.log(blogData)
+}, []);
+```
+#### 2.2 Om de posts straks te kunnen weergeven op de pagina maak je een stukje State aan, waarin je de opgehaalde posts kunt opslaan.
+
+**Wat ga ik doen?**
+1. De posts worden opgehaald vanuit een array, dus de initial state is een lege array.
+```javascript
+ const [posts,setPosts] = useState([]);
+```
+
+#### 2.3 Nu is het tijd om de State ook te gaan gebruiken. Zorg ervoor dat de data die gebruikt wordt om de posts op de pagina weer te geven niet meer uit het JSON-bestand komt, maar uit jouw State-variabele. Om er nu voor te zorgen dat de app niet crasht als er nog geen data is, of als er geen data opgehaald kan worden, implementeer je een extra check op de plek waar je over de posts heen mapt.
+
+**Wat ga ik doen?**
+1. De state eerst vullen met data
+2. `blogData` vervangen door `posts` in de ge`map`te code.
+3. Om te checken of `posts` bestaat wordt er gebruikgemaakt van optional chaining, dat doe je door een `?` na het te controleren object of element te plaatsen.
+
+#### 2.4 Zorg ervoor dat er een passende foutmelding weergegeven wordt op de pagina wanneer het ophalen van de data mislukt. Zo weet de gebruiker altijd waar 'ie aan toe is!
+
+**Wat ga ik doen?**
+1. Ik maak een state aan voor `error`
+2. Initiële waarde is `null` omdat er op dit moment nog geen fout is
+3. Ik maak een try / catch blok aan in useEffect() hook, omdat daar de data wordt opgehaald.
+4. De error state plaats ik in de return-statement waarbij ik gebruik maak van ternary operator. Dus als er een fout is bij het ophalen van data geef dan de foutmelding weer en zo niet geef dan alle posts weer.
+5. Om te testen of de foutmelding werkt, heb ik expres bij de `try` in de useEffect() hook, blogData verkeerd geschreven, daarna kwam er inderdaad de foutmelding op het scherm.
+
+---
