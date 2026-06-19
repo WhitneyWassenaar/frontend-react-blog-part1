@@ -332,7 +332,7 @@ Maak een button en gebruik `id` van de eerste blogpost uit de lijst om de subtit
 3. Ik heb gebruikgemaakt van een spread operator. Dat is `...` voor de naam van een object, bijvoorbeeld ```...post```. De operator kopieërt alle data van het object, als je dan een key van dat object een nieuwe waarde geeft, schrijft de functie dat over en bevat de key van het bijbehorende object de nieuwe waarde.
 
 ---
-# Opdracht 2 Alle posts ophalen en weergeven
+### Opdracht 2: Alle posts ophalen en weergeven
 #### 2.1 Zorg ervoor dat alle posts worden opgehaald wanneer de overzichtspagina geladen wordt. Deze log je eerst in de console.
 
 **Wat ga ik doen?**
@@ -368,3 +368,15 @@ useEffect(() => {
 5. Om te testen of de foutmelding werkt, heb ik expres bij de `try` in de useEffect() hook, blogData verkeerd geschreven, daarna kwam er inderdaad de foutmelding op het scherm.
 
 ---
+
+### Opdracht 3: Specifieke post ophalen en weergeven
+We gaan hetzelfde doen op de pagina waar je de details over één post laat zien. Hiervoor halen we natuurlijk niet weer alle posts op, maar alleen de informatie over die éne post die we willen weergeven. Doorloop hier weer dezelfde stappen:
+
+#### 3.1 Zorg ervoor dat de juiste post wordt opgehaald (op basis van de id) wanneer de detailpagina geladen wordt. Dit log je eerst in de console.
+
+1. dependency `[blog]` draaot bij de eerste render en elke keer als `blog` verandert. Als je een lege dependency gebruikt, dan kan `blog` nog undefined zijn.
+
+#### 3.2 Om de post te kunnen weergeven op de pagina maak je een stukje State aan, waarin je de opgehaalde data kunt opslaan.
+1. Ik begrijp soms nog niet zo goed wanneer je initiele waarde op `null` of `[]`  moet zetten
+2. Bron chatgpt: `const [blogPost, setBlogPost] = useState(null);` state  moet eerst `null` zijn omdat er in het begin geen data is, en later komt er 1 blog object in. 
+3. bron chatgpt: dependency = iets dat de effect opnieuw moet triggeren
