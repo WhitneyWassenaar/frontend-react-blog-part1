@@ -8,7 +8,7 @@ import formatDate from "../../helpers/formatDate/formatDate.jsx";
 function BlogpostDetail() {
     const {newpost} = useParams(); // url id van een blogpost
 
-    const [blogPost,setNewBlogPost] = useState([null]) // hier wordt 1 blogpost opgeslagen
+    const [blogPost,setNewBlogPost] = useState(null) // hier wordt 1 blogpost opgeslagen
 
 
     useEffect(() => {
@@ -24,7 +24,7 @@ function BlogpostDetail() {
             <div className="page-container">
                 <p>Blog niet gevonden</p>
             </div>
-        )
+        );
     }
 
     return (
