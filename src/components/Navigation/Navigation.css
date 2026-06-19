@@ -1,0 +1,40 @@
+/*Navigation-bar*/
+.navigation-bar {
+    background-color: #2C2F39;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 20px;
+    font-size: 20px;
+}
+
+/*Navigation-bar logo*/
+.navigation-bar img {
+    height:30px;
+    width:200px
+}
+
+/*Unordered list*/
+.navigation-bar ul {
+    display: flex;
+    gap:50px;
+}
+
+/*List item*/
+.default-link {
+    color: #E8E9ED;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+}
+
+.active-link {
+    border-bottom: 2px solid #38E991;
+    color: #38E991;
+    text-decoration: none;
+}
+
+.navigation-bar ul li {
+    list-style-type: none;
+}
+
+
