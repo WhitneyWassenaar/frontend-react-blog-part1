@@ -4,6 +4,8 @@ import {useEffect, useState} from "react";
 import {useNavigate} from "react-router-dom";
 import Input from "../../components/Input/Input.jsx";
 import Textarea from "../../components/Textarea/Textarea.jsx";
+import calculateReadTime from "../../helpers/calculateReadTime/calculateReadTime.jsx";
+import axios from "axios";
 
 function BlogpostPage() {
     const navigate = useNavigate();
@@ -18,26 +20,39 @@ function BlogpostPage() {
 
     const [success, setSuccess] = useState(false);
 
-    function handleSubmit(e) {
-        e.preventDefault();
+    async function handleSubmit(e) {
+        e.preventDefault(); // Dit hoort buiten de try/catch blok omdat deze functie geen async error gaat geven
+        try {
+            const newBlogPost = {
+                title,
+                subtitle:subTitle,
+                author,
+                content: message,
+                comments: 0,
+                shares : 0,
+                readTime:calculateReadTime(message),
+                created: new Date().toISOString()
+            };
 
-        const newBlogPost = {
-            title,
-            subTitle,
-            author,
-            content: message,
-            comments: 0,
-            shares : 0,
-            created: new Date().toISOString()
-        };
+           const response = await axios.post(`https://novi-backend-api-wgsgz.ondigitalocean.app/api/blogposts`,newBlogPost,
+                {headers: {
+                        'novi-education-project-id': '49b4160f-db3c-48c0-a2c4-a7f38bc5b791'
+                    }}
+                )
 
-        console.log(newBlogPost)
+            console.log(response.data,newBlogPost)
 
-        setSuccess(true);
+            setSuccess(true);
 
-        setTimeout(() => {
-            navigate("/overview");
-        }, 2000);
+            setTimeout(() => {
+                navigate("/overview");
+            }, 2000);
+        }
+
+        catch (error) {
+            console.log("Het versturen is niet gelukt",error);
+        }
+
     }
 
     return (
